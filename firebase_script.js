@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
         authUnsubscribe = auth.onAuthStateChanged((user) => {
 
             // 어드민 uid 어드민 탭 전용
-            const ADMIN_UID = "0tnfdMuUfqWiTK5dcvw8nzsn4wb2"; 
+            const ADMIN_UID = "hoUcuRmjVNXcoDnYTqHu0nId5tH3"; 
 
             // 현재 로그인한 유저가 관리자인지 확인
             if (user.uid === ADMIN_UID) {
@@ -1521,7 +1521,7 @@ document.addEventListener('DOMContentLoaded', () => {
             currentPlayerData.snapshot = null; // (백업 삭제)
             currentPlayerData.timeAttack.isInTimeAttack = false;
             currentPlayerData.timeAttack.endTime = firebase.database.ServerValue.TIMESTAMP;
-            if(currentPlayerData.timeAttack.lastScore < score) {currentPlayerData.timeAttack.lastScore = score;} // (점수 기록)
+            currentPlayerData.timeAttack.lastScore = score;
             
 
             // 5. 리더보드에 점수 기록
@@ -1556,33 +1556,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function handleCancelTimeAttack() {
-    if (!state.timeAttack || !state.timeAttack.isInTimeAttack) return;
-
-        showConfirm("타임 어택을 취소하시겠습니까?", () => {
-            // UI/타이머 조작 코드 제거 (리스너가 알아서 함) 
-            
-            playerRef.transaction((currentPlayerData) => {
-                if (!currentPlayerData) return;
-                
-                // 스냅샷 복구 로직
-                if (currentPlayerData.snapshot) {
-                    const restored = currentPlayerData.snapshot;
-                    currentPlayerData.cash = restored.cash;
-                    currentPlayerData.stocks = restored.stocks;
-                    currentPlayerData.bank = restored.bank;
-                    currentPlayerData.snapshot = null;
-                }
-                
-                // 상태만 바꾸면 리스너가 알아서 꺼짐 상태로 전환
-                currentPlayerData.timeAttack.isInTimeAttack = false;
-                currentPlayerData.timeAttack.startTime = null;
-                currentPlayerData.timeAttack.endTime = null;
-                
-                return currentPlayerData;
-            }).then(() => {
-                showAlert("타임 어택이 취소되었습니다.");
-            });
-        });
+        showAlert("타임어택을 취소할 수 없습니다. ", () =>{return});
     }
 
         // === 11. Ranking Logic ===
@@ -2631,7 +2605,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         
-        const UPDATE_INTERVAL_MS = 3000; 
+        const UPDATE_INTERVAL_MS = 1500; 
         
         console.log(`관리자: 주식 시장 타이머 시작 (주기: ${UPDATE_INTERVAL_MS / 1000}초)`);
         
